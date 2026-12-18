@@ -1,0 +1,82 @@
+GHOSTHASH9 log server
+  serving : /home/code/Área de trabalho/p1
+  port    : 8080
+  PS4 URL : http://192.168.1.4:8080/
+waiting for telemetry on /t ...
+[22:56:29.081] FW  14.04
+[22:56:29.084] PROOF-OK  kernel-table-present  fw=14.04 missing=[k_idt_rsvd,k_oid_kern_file,k_oid_maxfilesperproc,k_oid_maxprocperuid,k_oid_maxfiles,k_arg1_maxfilesperproc,k_arg1_maxprocperuid,k_arg1_maxfiles,k_prison0,k_rootvnode] -- dump this firmware with kdump5.html and derive its table with tools/kderive.py; stage=pre_primitive
+[22:56:29.085] PROOF-OK  kpatch-table-present  missing=[] blob=js/stages/01_fire_bh.js (afunix) -- build it from patches/<fw>.c, see patches/1300.c
+[22:56:29.086] PROOF-OK  payload-table-present  missing=[] payload=bin/goldhen_1404.bin|bin/hen_1404.bin (afunix)
+[22:56:29.086] FW-STATUS  state=14.04-hen (saudid0s/1404hen) shares=14.00-userland webkit=byte-identical-to-13.50/14.00/14.02 kernel=afunix+01_fire_bh (js/chain_afunix.js + js/stages/) payload=goldhen_1404.bin|hen_1404.bin
+[22:56:29.088] FW-KTABLE  kernel stage=afunix (own leak, own patch set, own payload) kpatch=js/stages/01_fire_bh.js (afunix) src=ps4_offsets.js
+[22:56:29.089] STAGE  fw=14.04 kernel stage=afunix -- the aio chain below needs kernel RVAs this row does not carry
+[22:56:29.278] H1-SAFE-MODE  WebProcess userland evidence only; patch/payload fetch disabled
+[22:56:29.280] KPATCH-BLOB  NOT LOADED (patches/1404.bin) -- stage 9 will not run
+[22:56:29.283] PAYLOAD-BLOB  NOT LOADED -- stage 10 will not run
+[22:56:29.283] FW  14.04
+[22:56:29.284] FW-ALIAS  14.04 uses the 14.00 offset table (alias_of); all firmware gates compare against 14.00
+[22:56:29.285] FW-STATUS  14.04 -- state=14.04-hen (saudid0s/1404hen) shares=14.00-userland webkit=byte-identical-to-13.50/14.00/14.02 kernel=afunix+01_fire_bh (js/chain_afunix.js + js/stages/) payload=goldhen_1404.bin|hen_1404.bin
+[22:56:29.285] DRY-RUN-PLAN  budget=400 spray=512  -- ARMED: the worker issues a REAL aio_multi_delete
+[22:56:29.289] ATTEMPT-START  [1] attempt-persisted=true-capture-ms=50-compose-ms=100
+[22:56:29.295] SSV-BUILD  [1] k=2-n=512
+[22:56:29.323] SSV-BUILT  [1] duplicate-index=2
+[22:56:29.328] SSV-STORE-ENTER  [1] writer-ref=0xfffe
+[22:56:29.422] SSV-STORED  [1] fake-host-and-probe-holder-not-serialized
+[22:56:29.424] ADDROF-PREP-BEGIN  [1] slots=5000000-bytes=40000000
+[22:56:30.250] ADDROF-CARRIER-DONE  [1] host-holder-host-holder
+[22:56:30.281] ADDROF-WRAPPER-READY  [1] wait=50ms
+[22:56:30.374] ADDROF-RETURNED  [1] slopkit-core-1
+[22:56:30.374] ADDROF-COPY  [1] chars=924176-source-covered=true
+[22:56:30.375] ADDROF-POINTERS  [1] HOST=0x200729180-TARGET=0x2007291c0-HOST2=0x200729180-TARGET2=0x2007291c0
+[22:56:30.375] FAKE-ADDRESS  [1] host=0x200729180-fake=0x200729190-delta=0x10
+[22:56:30.375] SSV-GROOM-ENTER  [1] n=512
+[22:56:30.530] PREDECESSOR-FILLED  [1] qwords=65536-fake=0x200729190
+[22:56:30.593] SSV-RETURNED-CLEARED  [1] length=327681-predecessor-cleared=true
+[22:56:30.598] RW-CARRIER  [1] sid=0x10db0-vector=0x2003fdb00-length=0x100-mode=0x0
+[22:56:30.599] HOLDER  [1] cell=0x2007291c0-textarea=0x200791be8-markerA=0x200e14200-markerB=0x200e14220
+[22:56:30.602] JSC-PROFILE  [1] u8=0x28-u8flags=0x8-mode=0x0-obj=0x18-objflags=0x0-fn=0x1a-fnflags=0xe-nx=0x8-nxflags=0x0
+[22:56:30.602] RW-HEADER-HEX  [1] b00d010000280800b801ed000200000000db3f0002000000000100000000000000000000000000005852542d41342d45
+[22:56:30.602] READ-PRIMITIVE-PASS  [1] arbitrary-read-established-firmware-offsets-asserted=none
+[22:56:30.615] PAIR-BEGIN  window=256-vector=+16-length=+24-mode=+28
+[22:56:30.618] PAIR-MAIN-RECORD  home=0x2003fdb00-record=0x2003fdb00-len=256-mode=0-sid=0x10db0
+[22:56:30.619] PAIR-FAKE-BUTTERFLY  host=0x200729180-fake=0x200729190-butterfly=0x0
+[22:56:30.622] PAIR-CELLS  main=0x200ec4220-worker=0x200ec42e0
+[22:56:30.624] PAIR-MAIN-CELL  fake-m_vector=0x200ec4220-leakval=0x200ec4220-at=0x2007291a0
+[22:56:30.631] PAIR-IDENTITY-MAIN  at=0x2003fdb40-found=639e1f29d2840b5c-expected=639e1f29d2840b5c-pass=true-home=0x2003fdb00-cell=0x200ec4220-offset=+0x40
+[22:56:30.632] PAIR-WORKER-HEADER  sid=0x10db0-vector=0x2003fc400-len=256-mode=0-butterfly=0x200ed0208
+[22:56:30.635] PAIR-IDENTITY-WORKER  at=0x2003fc420-found=9e3779b97f4a7c15-expected=9e3779b97f4a7c15-pass=true-vector=0x2003fc400-cell=0x200ec42e0-offset=+0x20
+[22:56:30.636] PAIR-IDENTITY  main-cell=proved-main-buffer=proved-worker=proved
+[22:56:30.642] PAIR-COMMIT  main=0x200ec4220-worker=0x200ec42e0-next=aim-without-restore
+[22:56:30.642] PAIR-WIDENED  length=0xffffffff-mode=0x0
+[22:56:30.646] PAIR-REPROVED  main-m_vector=0x200ec42e0-leakval=0x200ec42e0
+[22:56:30.647] PAIR-RELEASE  next=release-fake-cell-and-debris
+[22:56:30.652] PAIR-UP  main=0x200ec4220-worker=0x200ec42e0-home=0x2003fdb00-mode=0x0-sid=0x10db0-released=13-history-cleared=true
+[22:56:30.652] PRIMITIVE-OK
+[22:56:30.653] BASES  webkit=81bb14000 libkernel=835484000
+[22:56:30.653] PROOF-OK  gadget-table-fits-module  15/15 gated
+[22:56:30.655] PROOF-OK  5-argument-calls-possible-pop-r8
+[22:56:30.655] STUB-TABLE  seeded=35/35 rejected=0
+[22:56:30.948] STUB-SCAN  50/50 in 306 ms
+[22:56:30.951] PROOF-OK  syscall-race-needs-plain-stub  46/46
+[22:56:30.953] STAGE9-STUBS  mmap=stub  jitshm_create=stub  jitshm_alias=stub  kexec=stub
+[22:56:30.957] PROOF-OK  chain-contexts-round-tripped
+[22:56:30.959] PROOF-OK  main-thread-pivot-lands  2012d1f00 want 2012d1f00
+[22:56:30.964] PID  64
+[22:56:31.050] REPL-WORKER  wired; worker pid=64
+[22:56:31.050] REPL  UP. SAFE: h1Proof() scmPeekProof() hrtMaskProof() hrtSignalBlockProof() hrtClockProof() hrtTscDeadlineProof() hrtTscHandoffProof() hrtSerializedTscProof() hrtNativeBranchProof() hrtA4FailClosedStructuralProof() hrtA4DispatchGuardProof(64,6) hrtUmaKnoteRefillProof(258,6) hrtUserKeventSignalProof() hrtA5SelectNearDeadline(485) hrtA5WaitWindowProof(832,6,7) hrtNativePacerProof(720) hrtRealtimeRetPacerProof(60000,6,7) hrtRealtimeMemcmpPacerProof(128,6,9) hrtRealtimePausePacerProof(0,6,3) hrtWorkerPausePathProof(0) hrtMainPauseCompositionProof(0,0,0) hrtAffinityPausePhaseProof(12968,540,256) hrtNativeRealtimePausePhaseProof(12968,540,61,1) hrtPinnedPausePhaseProof(12968,540,256,9) hrtPinnedPacerProof(600) hrtRealtimePacerProof(654,6) hrtReachProof() hrtDirectedSignalProof() hrtWaitSignalProof() | JIT-TSC DISABLED; JIT679 STAGED: jitCreateTxnStatus() jit679TxnStatus() jit679StaticProof() jitCreateCloseProof() jit679DisarmWorkerProof() jit679AliasMapProof() jit679NullProbe() | A4 FAIL-CLOSED FW13.00 LIVE ARMED; EMPIRICAL TIMING GUARD REQUIRED | research: timeOp0(id) roleSwap(id,spin) | KLEAK (read-only sysctl, no race/UAF/kernel-write): kleakSweep({rounds:3}) kleakDump(0) | ROUTE-KLEAK (read-only; normal AIO free/reuse image anchor): routeLeakProof() routeAioImageAnchor() routeAioMagazineAnchor() | A5 UAF-WITNESS DIAGNOSTIC (no arbitrary R/W claim; reboot if ambiguous): hrtA5PendingSignalWriteProof("ONE-A5-PENDING-WRITE",832,6,7) scanRace(baseId,[spins]) raceDce(id,spin) | rOpen(n) rSpray(lo,hi) rFree() reclaimLeak(id,spin,lo,hi) | UDP512 DEVICE-CONFIRMED/NORMAL-GROOM-NOT-UAF: u512Open(n) u512Spray(len,lo,hi) u512Hole(start,step) u512Status() u512Close()
+[22:56:31.051] JB1-RUN  kernel chain + .text patches (264710 B)
+[22:56:37.849] JB1-SUMMARY  {"uid":1,"FATAL":null,"HALTED":null,"EXC":null,"nb":44,"gate":true,"triple":{"rc655":0,"TRIPLE":false,"ABORT":null,"W_after":"0x100,0x0,0x0,0x1"},"freeB":{"FORGED":true,"HALTED":null},"kx":{"ok":true,"good":30,"bad":0,"alreadyPatched":0,"alreadyPatchedAll":false,"sy_call_now":null,"step":"compare","EXC":null},"kxw":{"ok":true,"JLE":true,"after_evict":{"ok":27,"bad":0,"sy_call":true,"detail":[]},"sy_call":{"want":"0xffffffffe006ca56","got":"0xffffffffe006ca56","ok":true}},"sr":{"SAFE":true,"VERDICT":"SAFE-TO-DIE","method":"jle -> jmp at .text rva 0x427df0","HALT":null,"EXC":null},"td":{"closed":0,"nb_closed":44,"EXC":null}}
+[22:56:37.850] JB1-OK  kernel chain + .text patches gates="JLE":true & "bad":0,"sy_call":true present
+[22:56:37.850] JB2-RUN  safe-exit gate (119 B)
+[22:56:37.881] JB2-OK  safe-exit gate gates="verdict":"SAFE-TO-DIE" present
+[22:56:37.892] JB3-RUN  GoldHEN loader (13559 B)
+[22:56:37.912] JB3-OK  GoldHEN loader gates=H4 ready present
+[22:56:37.913] JB4-RUN  payload allowlist (18 B)
+[22:56:38.691] JB4-OK  payload allowlist gates="passed":true present
+[22:56:38.691] JB5-RUN  map RWX + copy (10 B)
+[22:56:42.057] JB5-OK  map RWX + copy gates="spotBad":0 present
+[22:56:42.057] JB6-RUN  byte read-back (10 B)
+[22:56:48.934] JB6-OK  byte read-back gates="ready":true present
+[22:56:48.935] JB7-RUN  launch (15 B)
+[22:56:48.976] JB7-OK  launch gates="started":true present
+[22:56:48.976] JB-VERDICT  OK  GoldHEN started

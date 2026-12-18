@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<title>GHOSTHASH9</title>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#0a0a0b;--fg:#f4f4f5;--muted:#71717a;--line:#1f1f23;--ok:#4ade80;--warn:#fbbf24;--red:#f87171}
+html,body{min-height:100%;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;align-items:center;justify-content:center;padding:28px 20px}
+#w{width:100%;max-width:400px}
+.brand{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:center;margin-bottom:40px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.brand + .row{border-top:1px solid var(--line)}
+.lbl{color:var(--muted);white-space:nowrap;text-transform:uppercase;font-size:11px;letter-spacing:.14em}
+.val{text-align:right;word-break:break-word;color:var(--fg);font-size:14px}
+hr{display:none}
+.ok{color:var(--ok)!important}.warn{color:var(--warn)!important}.err{color:var(--red)!important}.dim{color:var(--muted)!important}
+#picker{margin-top:36px;display:none}
+.ptitle{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;text-align:center}
+.btns{display:flex;gap:10px}
+.btn{flex:1;min-height:52px;padding:15px 12px;background:var(--fg);color:#0a0a0b;border:1px solid var(--fg);border-radius:12px;font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;letter-spacing:.06em;text-align:center;transition:opacity .18s,transform .18s,background .18s,color .18s,border-color .18s}
+.btn:hover:not(:disabled){transform:translateY(-1px);opacity:.92}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover:not(:disabled){background:#161618;border-color:var(--muted)}
+.btn:focus:not(:disabled){outline:2px solid var(--fg);outline-offset:3px}
+.btn.ghost:focus:not(:disabled){outline-color:var(--muted)}
+.btn:disabled{background:#161618;color:#3f3f46;border-color:var(--line);cursor:not-allowed;transform:none}
+.model-row{display:none;margin-top:18px}
+.model-row.visible{display:block}
+.mtitle{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:center}
+.mchoices{display:flex;gap:8px}
+.mchoice{flex:1;min-height:44px;padding:12px 8px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:12px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;letter-spacing:.06em;text-align:center;transition:background .18s,border-color .18s,color .18s}
+.mchoice:hover{background:#161618;border-color:var(--muted)}
+.mchoice[aria-pressed="true"]{border-color:var(--ok);color:var(--ok);background:rgba(74,222,128,.08)}
+.mchoice:focus{outline:2px solid var(--fg);outline-offset:2px}
+.mnote{margin-top:8px;font-size:11px;color:var(--muted);text-align:center;min-height:15px;letter-spacing:.04em}
+#note{margin-top:20px;font-size:11px;color:var(--muted);min-height:16px;text-align:center;letter-spacing:.04em}
+@media(max-width:420px){#w{max-width:100%}.brand{letter-spacing:.3em;margin-bottom:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<div id="w">
+  <div class="brand">GHOSTHASH9</div>
+  <div class="row"><span class="lbl">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
+  <div class="row"><span class="lbl">Support</span><span class="val" id="v-sup">&mdash;</span></div>
+  <div class="row"><span class="lbl">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
+  <div class="row"><span class="lbl">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
+  <hr>
+
+  <div class="model-row" id="model-row">
+    <div class="mtitle">PS4 Model</div>
+    <div class="mchoices" id="model-choices" role="group" aria-label="Select PS4 model">
+      <button type="button" class="mchoice" data-model="fat" aria-pressed="false">Fat</button>
+      <button type="button" class="mchoice" data-model="slim" aria-pressed="false">Slim</button>
+      <button type="button" class="mchoice" data-model="pro" aria-pressed="false">Pro</button>
+    </div>
+    <div class="mnote" id="model-note"></div>
+  </div>
+
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
+  <div id="note"></div>
+
+  <div class="row" id="auto-row" style="display:none;border-top:1px solid var(--line);margin-top:8px;padding-top:14px;">
+    <span class="lbl">Auto GoldHEN</span>
+    <label class="val" style="display:flex;align-items:center;gap:10px;justify-content:flex-end;cursor:pointer;">
+      <input type="checkbox" id="auto-toggle" style="width:18px;height:18px;accent-color:var(--ok);">
+      <span id="auto-label">OFF</span>
+      <span id="auto-count" style="display:none;color:var(--warn);font-variant-numeric:tabular-nums;"></span>
+    </label>
+  </div>
+</div>
+
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    /* Every row js/ps4_offsets.js carries, and which kernel stage drives it:
+         10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
+         12.50-12.52  poops      (js/chain_poops.js)
+         13.00-13.52  this page  (js/jb.js)
+         14.00-14.02  afterglow  (js/afterglow.js, 14.02 uses goldhen_1402.bin / hen_1404.bin)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, goldhen_1404.bin / hen_1404.bin)
+       13.00 is not poops here: its row has the full kernel table and is
+       proven through the aio chain this page already runs.
+       12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
+       starts at 12.50, so nothing drives them. */
+    var SUPPORTED = {
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+
+    set("v-fw", key || "Not a PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "Supported" : "Not supported", supported ? "ok" : "err");
+
+    /* PS4 model selection. Only meaningful on 14.04, where a PS4 Pro must take
+       the DMEM route. Persisted locally; a ?model= URL param pre-selects it. */
+    var modelValues = ["fat", "slim", "pro"];
+    var selectedModel = "";
+    var modelRow = $("model-row");
+    var modelNote = $("model-note");
+    var modelChoiceButtons = document.querySelectorAll(".mchoice");
+    var ghButton = null;
+    function isPro1404() { return key === "14.04" && supported && selectedModel === "pro"; }
+    function updatePayloadLabels() {
+        if (ghButton) ghButton.textContent = isPro1404() ? "GoldHEN · DMEM Pro" : "GoldHEN";
+    }
+    function renderModelChoices() {
+        for (var mi = 0; mi < modelChoiceButtons.length; mi++) {
+            var ch = modelChoiceButtons[mi];
+            ch.setAttribute("aria-pressed",
+                ch.getAttribute("data-model") === selectedModel ? "true" : "false");
+        }
+    }
+    function updateModelUI() {
+        if (modelRow) modelRow.className = "model-row" + (key === "14.04" ? " visible" : "");
+        renderModelChoices();
+        if (!modelNote) return;
+        if (key === "14.04" && !selectedModel)
+            modelNote.textContent = "Select your PS4 model to continue.";
+        else if (isPro1404())
+            modelNote.textContent = "PS4 Pro 14.04 uses the DMEM path.";
+        else
+            modelNote.textContent = "";
+    }
+    function chooseModel(value) {
+        if (modelValues.indexOf(value) === -1) return;
+        selectedModel = value;
+        try { localStorage.setItem("ghosthash9-console-model", selectedModel); } catch (e) {}
+        updateModelUI();
+        updatePayloadLabels();
+        /* On 14.04 the auto-launch waits for a model; start it now if armed. */
+        if (autoEnabled && $("picker").style.display === "block" && !countdownTimer)
+            startCountdown();
+    }
+    (function initModel() {
+        var savedModel = null;
+        try { savedModel = localStorage.getItem("ghosthash9-console-model"); } catch (e) {}
+        var requestedModel = params.get("model");
+        if (modelValues.indexOf(requestedModel) !== -1) selectedModel = requestedModel;
+        else if (modelValues.indexOf(savedModel) !== -1) selectedModel = savedModel;
+        for (var mi = 0; mi < modelChoiceButtons.length; mi++) {
+            (function (btn) {
+                btn.addEventListener("click", function () {
+                    chooseModel(btn.getAttribute("data-model"));
+                }, false);
+            })(modelChoiceButtons[mi]);
+        }
+        updateModelUI();
+    })();
+
+    var autoEnabled = true;
+    var countdownTimer = null;
+    var countdownSeconds = 5;
+    var autoRow = $("auto-row");
+    var autoToggle = $("auto-toggle");
+    var autoLabel = $("auto-label");
+    var autoCount = $("auto-count");
+    var isSupportedFW = supported;
+
+    autoToggle.checked = true;
+    autoLabel.textContent = "ON";
+
+    function executeAutoSequence() {
+      if (!autoEnabled) return;
+      var btnRunAnyway = document.querySelector(".btn.ghost:not([tabindex])");
+      var btnGH = document.querySelector(".btn:not(.ghost)");
+
+      if (!isSupportedFW && btnRunAnyway) {
+        btnRunAnyway.click();
+        setTimeout(function () {
+          var btnGH2 = document.querySelector(".btn:not(.ghost)");
+          if (btnGH2) btnGH2.click();
+        }, 500);
+      } else if (btnGH) {
+        btnGH.click();
+      }
+    }
+
+    function startCountdown() {
+      if (!autoEnabled) return;
+      /* 14.04 needs an explicit console model before auto-launch; the
+         countdown (re)starts from chooseModel once one is picked. */
+      if (key === "14.04" && !selectedModel) { updateModelUI(); return; }
+      countdownSeconds = 5;
+      autoCount.style.display = "inline";
+      autoCount.textContent = " (" + countdownSeconds + "s)";
+
+      countdownTimer = setInterval(function () {
+        if (!autoEnabled) { clearInterval(countdownTimer); return; }
+        countdownSeconds--;
+        if (countdownSeconds > 0) {
+          autoCount.textContent = " (" + countdownSeconds + "s)";
+        } else {
+          clearInterval(countdownTimer);
+          autoCount.style.display = "none";
+          executeAutoSequence();
+        }
+      }, 1000);
+    }
+
+    function stopCountdown() {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+      autoCount.style.display = "none";
+    }
+
+    autoToggle.addEventListener("change", function () {
+      autoEnabled = autoToggle.checked;
+      if (autoEnabled) {
+        startCountdown();
+      } else {
+        stopCountdown();
+      }
+    });
+
+    function go(payload) {
+        setState("Loading jailbreak...", "warn");
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        if (payload) options.set("payload", payload);
+        if (selectedModel) options.set("model", selectedModel);
+        else options.delete("model");
+        options.delete("pro_dmem_manual");
+        options.set("telemetry", "1");
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        autoRow.style.display = "flex";
+        isSupportedFW = isSupported;
+        container.innerHTML = "";
+        if (autoEnabled) startCountdown();
+
+        if (!isSupported) {
+            setState("Unsupported firmware", "err");
+            ptitle.textContent = "Unsupported (" + (key || "unknown") + ")";
+
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = "Run Anyway";
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState("Ready", "ok");
+            ptitle.textContent = "Choose Payload (Press X)";
+
+            /* ── GoldHEN (default, always focused first) ── */
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = isPro1404() ? "GoldHEN · DMEM Pro" : "GoldHEN";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.onclick = function () { go("goldhen"); };
+            ghButton = btnGH;
+            updateModelUI();
+
+            /* ── HEN (only reachable by navigating right / sliding pad) ── */
+            var btnHen = document.createElement("button");
+            btnHen.className = "btn ghost";
+            btnHen.textContent = "HEN";
+            btnHen.setAttribute("tabindex", "2");
+            btnHen.onclick = function () { go("hen"); };
+
+            container.appendChild(btnGH);
+            container.appendChild(btnHen);
+
+            /*
+             * Focus GoldHEN immediately. Pressing X on the PS4 controller
+             * fires the focused button immediately.
+             */
+            btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+            /*
+             * Keyboard trap: arrow-key / D-pad navigation between
+             * the two buttons so the PS4 controller works correctly.
+             */
+            function handleNav(e) {
+                var focused = document.activeElement;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
+                }
+            }
+
+            btnGH.addEventListener("keydown", handleNav);
+            btnHen.addEventListener("keydown", handleNav);
+        }
+    }
+
+    function promptReload() {
+        setState("Update Ready", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = "Cache Updated";
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "Reload Page";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+
+    function cacheReady() {
+        setCache("cached -- offline ready", true);
+        showPicker(supported);
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("cache unavailable -- reconnect and reload", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try { ac.swapCache(); } catch (e) {}
+        setCache("update downloaded", true);
+        promptReload();
+    }
+    function cacheDownloading() {
+        setCache("caching for offline...", false);
+        $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("offline caching not supported", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("caching " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.IDLE)         cacheReady();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else setCache("checking cache...", false);
+    }
+})();
+</script>
+</body>
+</html>
